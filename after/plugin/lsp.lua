@@ -45,7 +45,15 @@ cmp.setup({
 
 -- language servers setup
 require("lspconfig").clangd.setup({})
-require("lspconfig").lua_ls.setup({})
+require("lspconfig").lua_ls.setup({
+    settings = {
+        Lua = {
+            diagnostics = {
+                globals = { 'vim' }
+            }
+        }
+    }
+})
 require("lspconfig").tsserver.setup({})
 require("lspconfig").rust_analyzer.setup({})
 require("lspconfig").sqlls.setup({})
