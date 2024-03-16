@@ -1,7 +1,8 @@
 return {
     { "bluz71/vim-nightfly-colors", name = "nightfly", lazy = false, priority = 1000 };
     { "shaunsingh/nord.nvim", name = "nord", lazy = false, priority = 1000 };
-    { "folke/tokyonight.nvim", name = "tokyonight", lazy = false, priority = 1000, opts = {} };
+    { "folke/tokyonight.nvim", name = "tokyonight", lazy = false, priority = 1000 };
+    { "rebelot/kanagawa.nvim", name = "kanagawa", lazy = false, priority = 1000 };
     {
         'ellisonleao/gruvbox.nvim',
         priority = 1000,
