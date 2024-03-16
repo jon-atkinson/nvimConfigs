@@ -1,6 +1,6 @@
 return {
-    -- vim.cmd([[colorscheme nightfly]])
-    -- vim.cmd([[colorscheme nord]])
+    { "bluz71/vim-nightfly-colors", name = "nightfly", lazy = false, priority = 1000 };
+    { "shaunsingh/nord.nvim", name = "nord", lazy = false, priority = 1000 };
     {
         'ellisonleao/gruvbox.nvim',
         priority = 1000,
@@ -12,6 +12,6 @@ return {
             vim.g.gruvbox_contrast_dark = 'hard'
             vim.cmd('colorscheme gruvbox')
         end,
-    },
+    };
 }
 
