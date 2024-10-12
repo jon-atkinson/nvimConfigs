@@ -1,7 +1,8 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+-- boostrap lazy if not installed
 if not vim.loop.fs_stat(lazypath) then
     vim.fn.system({
-           "git",
+        "git",
         "clone",
         "--filter=blob:none",
         "https://github.com/folke/lazy.nvim.git",
@@ -9,8 +10,17 @@ if not vim.loop.fs_stat(lazypath) then
         lazypath,
     })
 end
-
 vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup("jon.plugins")
-
+require("lazy").setup({ { import = "jon.plugins" }, { import = "jon.plugins.lsp" } }, {
+    install = {
+        colorscheme = { "tokyonight" },
+    },
+    checker = {
+        enabled = true,
+        notify = false,
+    },
+    change_detection = {
+        notify = false,
+    },
+})
