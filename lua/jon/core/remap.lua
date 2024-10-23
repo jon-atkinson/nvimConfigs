@@ -21,4 +21,4 @@ vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux0sessionizer<CR>")
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- leader e for display errors
-vim.api.nvim_set_keymap("n", "<space>e", "<cmd>lua vim.diagnostic.open_float()<CR>")
+vim.keymap.set("n", "<space>e", "<cmd>lua vim.diagnostic.open_float()<CR>")
