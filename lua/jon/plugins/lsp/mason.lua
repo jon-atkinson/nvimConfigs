@@ -39,6 +39,7 @@ return {
                 "pylint",
                 "eslint_d",
                 "gofumpt",
+                "rust_analyzer",
             },
         })
     end,

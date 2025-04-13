@@ -1,3 +1,7 @@
 require("jon.core")
 require("jon.lazy")
-vim.cmd("colorscheme nightfly")
+
+local ok, colorscheme = pcall(require, "jon.core.colorscheme")
+if ok then
+    vim.cmd.colorscheme(colorscheme)
+end

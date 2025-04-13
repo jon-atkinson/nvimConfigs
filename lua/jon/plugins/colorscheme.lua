@@ -1,9 +1,13 @@
 return {
     {
+        "bluz71/vim-moonfly-colors",
+        name = "moonfly",
+        lazy = true,
+    },
+    {
         "bluz71/vim-nightfly-colors",
         name = "nightfly",
-        lazy = false,
-        priority = 1000,
+        lazy = true,
     },
     {
         "shaunsingh/nord.nvim",
@@ -12,6 +16,7 @@ return {
     },
     {
         "rebelot/kanagawa.nvim",
+        name = "kanagawa",
         lazy = true,
     },
     {
@@ -40,7 +45,6 @@ return {
         },
         config = function()
             vim.g.gruvbox_contrast_dark = "hard"
-            vim.cmd("colorscheme gruvbox")
         end,
     },
 }
