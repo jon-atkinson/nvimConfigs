@@ -6,7 +6,6 @@ return {
         conform.setup({
             formatters_by_ft = {
                 go = { "gofumpt" },
-                rust = { "rustanalyser" },
                 javascript = { "prettier" },
                 typescript = { "prettier" },
                 javascriptreact = { "prettier" },
@@ -33,5 +32,5 @@ return {
                 timeout_ms = 500,
             })
         end, { desc = "Format file or range (in visual mode)" })
-    end
+    end,
 }

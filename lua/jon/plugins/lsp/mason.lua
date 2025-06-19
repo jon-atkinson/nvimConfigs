@@ -1,7 +1,7 @@
 return {
     "williamboman/mason.nvim",
     dependencies = {
-        "williamboman/mason-lspconfig.nvim",
+        { "williamboman/mason-lspconfig.nvim", version = "*" },
         "WhoIsSethDaniel/mason-tool-installer.nvim",
     },
     config = function()
@@ -16,31 +16,34 @@ return {
             },
         })
 
-        require("mason-lspconfig").setup({
-            -- list of servers for mason to install
-            ensure_installed = {
+        require("mason-registry").refresh(function()
+            local registry = require("mason-registry")
+            local tools = {
+                "black",
                 "clangd",
-                "html",
-                "lua_ls",
-                "pyright",
-                "ts_ls",
-                "gopls",
-                "rust_analyzer",
-                "sqlls",
-            },
-        })
-
-        require("mason-tool-installer").setup({
-            ensure_installed = {
-                "prettier", -- prettier formatter
-                "stylua", -- lua formatter
-                "isort", -- python formatter
-                "black", -- python formatter
-                "pylint",
                 "eslint_d",
                 "gofumpt",
-                "rust_analyzer",
-            },
-        })
+                "gopls",
+                "html-lsp",
+                "isort",
+                "lua-language-server",
+                "prettier",
+                "pylint",
+                "pyright",
+                "ruff",
+                "rust-analyzer",
+                "sqlls",
+                "stylua",
+                "taplo",
+                "ts_ls",
+            }
+
+            for _, pkg_name in ipairs(tools) do
+                local ok, pkg = pcall(registry.get_package, pkg_name)
+                if ok and not pkg:is_installed() then
+                    pkg:install()
+                end
+            end
+        end)
     end,
 }
