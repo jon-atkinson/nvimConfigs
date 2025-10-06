@@ -3,7 +3,17 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     config = function()
         local conform = require("conform")
+
         conform.setup({
+            formatters = {
+                ruff = {
+                    command = "uvx",
+                    args = { "ruff", "format", "--stdin-filename", "$FILENAME", "-" },
+                    stdin = true,
+                    cwd = require("conform.util").root_file("pyproject.toml", ".git"),
+                },
+            },
+
             formatters_by_ft = {
                 go = { "gofumpt" },
                 javascript = { "prettier" },
@@ -16,7 +26,7 @@ return {
                 yaml = { "prettier" },
                 markdown = { "prettier" },
                 lua = { "stylua" },
-                python = { "isort", "black" },
+                python = { "ruff" },
             },
             format_on_save = {
                 lsp_fallback = true,
