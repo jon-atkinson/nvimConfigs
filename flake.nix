@@ -5,13 +5,14 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = { self, nixpkgs, ... }:
+  outputs = { self, ... }:
   {
     homeManagerModules.nvim = { pkgs, ... }:
     {
       programs.neovim = {
         enable = true;
         package = pkgs.neovim;
+
         viAlias = true;
         vimAlias = true;
         extraConfig = ''
