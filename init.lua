@@ -1,5 +1,6 @@
 -- must be loaded before lazy
 vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
 require("jon.lazy")
 require("jon.core")

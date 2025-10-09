@@ -20,5 +20,5 @@
 -- require("jon.plugins.which-key")
 
 return {
-  { import = "jon.plugins.lsp" }
+    { import = "jon.plugins.lsp" },
 }
