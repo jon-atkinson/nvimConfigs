@@ -1,19 +1,3 @@
--- return {
---     {
---         "nvim-treesitter/nvim-treesitter",
---         event = BufRead,
---         config = function()
---             local configs = require("nvim-treesitter.configs")
-
---             configs.setup {
---                 ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "elixir", "heex", "javascript", "html" },
---                 highlight = { enable = true },
---                 indent = { enable = true },
---             }
---         end,
---     },
--- }
-
 return {
   "nvim-treesitter/nvim-treesitter",
   event = { "BufReadPre", "BufNewFile" },
