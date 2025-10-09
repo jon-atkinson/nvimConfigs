@@ -1,13 +1,7 @@
-return {
-    "dhananjaylatkar/cscope_maps.nvim",
-    dependencies = {
-        "folke/which-key.nvim", -- optional [for whichkey hints]
-        "nvim-telescope/telescope.nvim", -- optional [for picker="telescope"]
-        "ibhagwan/fzf-lua", -- optional [for picker="fzf-lua"]
-        "nvim-tree/nvim-web-devicons", -- optional [for devicons in telescope or fzf]
-    },
-    opts = {
-        -- USE EMPTY FOR DEFAULT OPTIONS
-        -- DEFAULTS ARE LISTED BELOW
-    },
-}
+local ok, cscope = pcall(require, "cscope_maps")
+if not ok then
+    vim.notify("Failed to load cscope_maps.nvim", vim.log.levels.ERROR)
+    return
+end
+
+cscope.setup({})

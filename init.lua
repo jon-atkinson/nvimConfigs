@@ -1,5 +1,7 @@
 require("jon.core")
-require("jon.lazy")
+
+vim.cmd([[packloadall]])
+require("jon.plugins")
 
 local ok, colorscheme = pcall(require, "jon.core.colorscheme")
 if ok then
