@@ -1,10 +1,10 @@
-lcoal ok, ts_configs = pcall(require, "nvim-treesitter.configs")
+local ok, ts_configs = pcall(require, "nvim-treesitter.configs")
 if not ok then
     return
 end
 
 local has_autotag, autotag = pcall(require, "nvim-ts-autotag")
-if not has_autotag
+if not has_autotag then
     vim.notify("nvim-ts-autotag not found; autotagging disabled", vim.log.levels.WARN)
 end
 

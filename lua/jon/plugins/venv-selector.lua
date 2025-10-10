@@ -11,6 +11,5 @@ venv_selector.setup({
     notify_user_on_activate = true,
 })
 
-keys = {
 vim.keymap.set("n", "<leader>vs", "<cmd>VenvSelect<cr>", { desc = "Select VirtualEnv" })
 vim.keymap.set("n", "<leader>vc", "<cmd>VenvSelectCached<cr>", { desc = "Select Cached Venv" })

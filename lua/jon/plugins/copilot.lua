@@ -1,6 +1,6 @@
 local ok, copilot = pcall(require, "copilot")
 if not ok then
-    vim.notify("Failed to load copilot.lua", vim.log.levels.ERROR)
+    vim.notify("Failed to load copilot", vim.log.levels.ERROR)
 else
     copilot.setup({
         suggestion = { enabled = false },
