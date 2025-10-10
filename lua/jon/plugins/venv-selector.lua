@@ -7,7 +7,6 @@ return {
         { "nvim-telescope/telescope.nvim", branch = "0.1.x", dependencies = { "nvim-lua/plenary.nvim" } },
     },
     lazy = false,
-    branch = "regexp",
     -- ---@type venv-selector.Config
     opts = {
         name = ".venv",
